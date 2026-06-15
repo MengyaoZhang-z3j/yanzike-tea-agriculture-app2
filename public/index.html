@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>燕子窠自然条件对茶叶种植的影响</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <p class="login-kicker">初中地理 · 课堂交互式作业</p>
+        <h1>燕子窠自然条件对茶叶种植的影响</h1>
+        <div class="login-roles" aria-label="登录身份">
+          <button type="button" class="role-btn active" data-role="student">学生登录</button>
+          <button type="button" class="role-btn" data-role="teacher">教师登录</button>
+        </div>
+        <div id="studentLoginFields">
+          <label>
+            姓名
+            <input id="loginName" autocomplete="name" placeholder="请输入姓名">
+          </label>
+          <label>
+            小组
+            <input id="loginGroup" placeholder="如：第3组">
+          </label>
+        </div>
+        <div id="teacherLoginFields" class="hidden">
+          <label>
+            教师口令
+            <input id="teacherPassword" type="password" placeholder="默认：tea123">
+          </label>
+        </div>
+        <button id="loginBtn" class="primary-btn wide">进入课堂</button>
+        <div class="access-box">
+          <strong>其他电脑/平板访问地址</strong>
+          <div id="networkLinks" class="network-links">正在读取课堂地址...</div>
+        </div>
+        <p class="login-note">把上面的局域网地址发给学生或其他教师，对方打开后即可选择学生或教师身份登录。</p>
+      </div>
+    </section>
+
+    <div id="appShell" class="hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">初中地理 · 因地制宜发展农业</p>
+          <h1>燕子窠自然条件对茶叶种植的影响</h1>
+        </div>
+        <div class="top-actions">
+          <nav class="mode-tabs" aria-label="应用模式">
+            <button class="tab active" data-view="student">学生端</button>
+            <button class="tab" data-view="teacher">教师端</button>
+          </nav>
+          <button id="logoutBtn" class="logout-btn" type="button">退出</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="studentView" class="view active">
+          <section class="workspace">
+            <aside class="panel profile-panel">
+              <h2>作答信息</h2>
+              <label>
+                姓名
+                <input id="studentName" autocomplete="name" placeholder="请输入姓名">
+              </label>
+              <label>
+                小组
+                <input id="studentGroup" placeholder="如：第3组">
+              </label>
+              <div class="progress-box">
+                <span>完成进度</span>
+                <strong id="progressText">0/4</strong>
+                <div class="progress-track"><div id="progressBar"></div></div>
+              </div>
+            </aside>
+
+            <section class="content-flow">
+              <article class="material-block">
+                <img src="./assets/yanzike-tea-garden.png" alt="燕子窠生态茶园，山地丘陵、坡地茶园、云雾和植被清晰可见">
+                <div class="material-text">
+                  <h2>材料：燕子窠生态茶园</h2>
+                  <p>燕子窠位于武夷山一带，茶园多分布在山地丘陵和坡地中。这里气候温暖湿润，山间云雾较多，周围植被覆盖较好，生态环境优良。茶树喜温喜湿，但怕长期积水，适宜在排水较好的坡地生长。良好的生态环境和山地小气候有利于茶树健康生长，也有助于茶叶品质形成。</p>
+                </div>
+              </article>
+
+              <article class="task-block" data-task="evidence">
+                <div class="task-head">
+                  <span class="task-index">1</span>
+                  <div>
+                    <h2>看图找证据</h2>
+                    <p>点击你能从图片和材料中找到的自然条件证据。</p>
+                  </div>
+                </div>
+                <div id="evidenceOptions" class="chip-grid"></div>
+              </article>
+
+              <article class="task-block" data-task="matching">
+                <div class="task-head">
+                  <span class="task-index">2</span>
+                  <div>
+                    <h2>自然条件—影响匹配</h2>
+                    <p>把右侧影响拖到对应自然条件处；平板上也可以先点影响，再点条件。</p>
+                  </div>
+                </div>
+                <div class="match-layout">
+                  <div id="conditionList" class="condition-list"></div>
+                  <div id="influencePool" class="influence-pool"></div>
+                </div>
+              </article>
+
+              <article class="task-block" data-task="multi">
+                <div class="task-head">
+                  <span class="task-index">3</span>
+                  <div>
+                    <h2>多选题</h2>
+                    <p>下列哪些信息可以作为“燕子窠适合发展茶叶种植”的证据？</p>
+                  </div>
+                </div>
+                <div id="multiOptions" class="choice-list"></div>
+              </article>
+
+              <article class="task-block" data-task="open">
+                <div class="task-head">
+                  <span class="task-index">4</span>
+                  <div>
+                    <h2>开放题</h2>
+                    <p>结合图片和材料，用一段话说明“燕子窠为什么适合发展茶叶种植”。至少写出3个自然条件，并说明影响。</p>
+                  </div>
+                </div>
+                <textarea id="openAnswer" rows="7" placeholder="例如：燕子窠多山地丘陵和坡地……"></textarea>
+                <div class="actions">
+                  <button id="submitBtn" class="primary-btn">提交作业</button>
+                  <button id="resetBtn" class="ghost-btn" type="button">重新作答</button>
+                </div>
+              </article>
+
+              <article id="feedbackCard" class="feedback-card hidden" aria-live="polite"></article>
+            </section>
+          </section>
+        </section>
+
+        <section id="teacherView" class="view">
+          <section class="teacher-toolbar">
+            <div>
+              <p class="eyebrow">教师端</p>
+              <h2>全班学习诊断</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button id="refreshStats" class="ghost-btn">刷新</button>
+              <button id="exportCsv" class="primary-btn" type="button">导出CSV</button>
+            </div>
+          </section>
+
+          <section class="stats-grid">
+            <div class="metric"><span>提交人数</span><strong id="submitCount">0</strong></div>
+            <div class="metric"><span>平均总分</span><strong id="avgTotal">0</strong></div>
+            <div class="metric"><span>开放题均分</span><strong id="avgOpen">0</strong></div>
+            <div class="metric"><span>多选正确率</span><strong id="multiRate">0%</strong></div>
+          </section>
+
+          <section class="teacher-grid">
+            <article class="panel">
+              <h2>各题正确率</h2>
+              <div id="accuracyBars" class="bar-list"></div>
+            </article>
+            <article class="panel">
+              <h2>共性问题</h2>
+              <ul id="commonProblems" class="problem-list"></ul>
+            </article>
+          </section>
+
+          <section class="panel">
+            <h2>学生个人得分</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>姓名</th>
+                    <th>小组</th>
+                    <th>总分</th>
+                    <th>找证据</th>
+                    <th>匹配</th>
+                    <th>多选</th>
+                    <th>开放题</th>
+                    <th>等级</th>
+                    <th>识别条件</th>
+                  </tr>
+                </thead>
+                <tbody id="studentRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

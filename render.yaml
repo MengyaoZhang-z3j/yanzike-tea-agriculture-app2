@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: yanzike-tea-classroom
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TEACHER_PASSWORD
+        value: tea123

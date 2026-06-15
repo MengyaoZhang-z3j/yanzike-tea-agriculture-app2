@@ -1,0 +1,16 @@
+{
+  "name": "yanzike-tea-agriculture-classroom",
+  "version": "1.0.0",
+  "description": "初中地理课堂交互式作业：因地制宜发展农业——燕子窠自然条件对茶叶种植的影响",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "geography",
+    "classroom",
+    "tea",
+    "yanzike"
+  ],
+  "license": "MIT"
+}
